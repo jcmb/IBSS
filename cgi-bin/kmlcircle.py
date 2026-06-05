@@ -152,8 +152,8 @@ def kml_inner_polygon(longitude, lat, meters, segments=30, offset=0):
 # Returns a XML snippet suitable for adding into a KML file
 #
 def kml_star(long, lat, outer, inner, segments=10, offset=0):
-    opts = spoints(int, lat, outer, segments, offset)
-    ipts = spoints(int, lat, inner, segments, offset + 180.0 / segments)
+    opts = spoints(long, lat, outer, segments, offset)
+    ipts = spoints(long, lat, inner, segments, offset + 180.0 / segments)
 
     # interweave the outer and inner points
     # I'm sure there is a better way
