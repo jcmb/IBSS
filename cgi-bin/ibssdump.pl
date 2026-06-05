@@ -87,7 +87,7 @@ while (<>) {
           $base=$mount;
         }
 
-           print ("<a href=\"/cgi-bin/IBSS/ibss_mount.sh?USER=". $user. "&USER_ORG=".$user_org. "&PASS=".$pass."&BASE_ORG=".$base_org."&BASE=".$base."&FORMAT=".$format."&HEADERS=\">".$mount);
+           print ("<a href=\"/cgi-bin/IBSS/ibss_mount.sh?USER=". $user. "&USER_ORG=".$user_org. "&PASS=".$pass."&BASE_ORG=".$base_org."&BASE=".$base."&HEADERS=\">".$mount);
            #status&USER_ORG=ntrip2&PASS=trimble&BASE=BERTHOUD&BASE_ORG=ntrip2&HEADERS=">$mount
            printf("</TD>\n");
            printf("   <TD> $id</TD>\n");
@@ -167,8 +167,6 @@ print <<'EOF';
 <script>
 $(document).ready(function()
 {
-   console.log("In ready");
-   console.log($("#Mounts"));
    $("#Mounts").tablesorter({"theme": "blue"});
 }
 );

@@ -1,18 +1,33 @@
 #!/bin/bash
-LAT=`echo "$QUERY_STRING" | sed -n 's/^.*LAT=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
-LONG=`echo "$QUERY_STRING" | sed -n 's/^.*LONG=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
-DIMENSION=`echo "$QUERY_STRING" | sed -n 's/^.*DIMENSION=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
-DIST=`echo "$QUERY_STRING" | sed -n 's/^.*DIST=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
-TYPE=`echo "$QUERY_STRING" | sed -n 's/^.*TYPE=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
+source "$(dirname "$0")/cgi-common.sh"
 
-#LAT=39.0
-#LONG=110
-#DIMENSION=30
-#DIST=30
+LAT=$(query_param LAT)
+LONG=$(query_param LONG)
+DIMENSION=$(query_param DIMENSION)
+DIST=$(query_param DIST)
+TYPE=$(query_param TYPE)
 
-#echo -e "Content-type: text/plain\r\n\r\n"
-#set
-#exit
+kml_error() {
+    echo -e "Content-type: text/plain\r\n\r\n$1"
+    exit 1
+}
+
+if [[ ! "$LAT" =~ ^-?[0-9]+([.][0-9]+)?$ ]] || ! awk -v v="$LAT" 'BEGIN { exit !(v >= -90 && v <= 90) }'; then
+    kml_error "Invalid LAT: must be a number between -90 and 90"
+fi
+if [[ ! "$LONG" =~ ^-?[0-9]+([.][0-9]+)?$ ]] || ! awk -v v="$LONG" 'BEGIN { exit !(v >= -180 && v <= 180) }'; then
+    kml_error "Invalid LONG: must be a number between -180 and 180"
+fi
+if [[ ! "$DIST" =~ ^[0-9]+$ ]]; then
+    kml_error "Invalid DIST: must be a positive integer (max distance in km)"
+fi
+if [[ "$DIMENSION" != "Horizontal" && "$DIMENSION" != "Vertical" ]]; then
+    kml_error "Invalid DIMENSION: must be Horizontal or Vertical"
+fi
+if [[ "$TYPE" != "IBS" && "$TYPE" != "VRS" ]]; then
+    kml_error "Invalid TYPE: must be IBS or VRS"
+fi
+
 echo -e "Content-Disposition: attachment; filename=\"kml_circle.kml\""
 echo -e "Content-type: application/vnd.google-earth.kml+xml\r\n\r\n"
 cat <<EOF
@@ -21,117 +36,26 @@ cat <<EOF
 <Folder>
 <name>Rings</name>
 <open>1</open>
-<Style id="sn_ylw-pushpin">
-   <IconStyle>
-      <color>ff00ffff</color>
-   </IconStyle>
-   <LineStyle>
-      <width>2</width>
-      <color>ff00ffff</color>
-   </LineStyle>
-   <PolyStyle>
-      <color>2f00ffff</color>
-   </PolyStyle>
-</Style>
-
-<Style id="sn_red-pushpin">
-   <IconStyle>
-      <color>ff0000ff</color>
-   </IconStyle>
-   <LineStyle>
-      <width>2</width>
-      <color>ff0000ff</color>
-   </LineStyle>
-   <PolyStyle>
-      <color>2f0000ff</color>
-   </PolyStyle>
-</Style>
-
-<Style id="sn_lred-pushpin">
-   <IconStyle>
-      <color>aa0000aa</color>
-   </IconStyle>
-   <LineStyle>
-      <width>2</width>
-      <color>aa0000aa</color>
-   </LineStyle>
-   <PolyStyle>
-      <color>2a0000aa</color>
-   </PolyStyle>
-</Style>
-
-<Style id="sn_grn-pushpin">
-   <IconStyle>
-      <color>ff00ff00</color>
-   </IconStyle>
-   <LineStyle>
-      <width>2</width>
-      <color>ff00ff00</color>
-   </LineStyle>
-   <PolyStyle>
-      <color>2f00ff00</color>
-   </PolyStyle>
-</Style>
-
-<Style id="sn_blue-pushpin">
-   <IconStyle>
-      <color>ffff0000</color>
-   </IconStyle>
-   <LineStyle>
-      <width>2</width>
-      <color>ffff0000</color>
-   </LineStyle>
-   <PolyStyle>
-      <color>2fff0000</color>
-   </PolyStyle>
-</Style>
-
-<Style id="sn_lblue-pushpin">
-   <IconStyle>
-      <color>aaaa0000</color>
-   </IconStyle>
-   <LineStyle>
-      <width>2</width>
-      <color>aaaa0000</color>
-   </LineStyle>
-   <PolyStyle>
-      <color>2aaa0000</color>
-   </PolyStyle>
-</Style>
-
-
-<Style id="sn_purp-pushpin">
-   <IconStyle>
-      <color>ffffff00</color>
-   </IconStyle>
-   <LineStyle>
-      <width>2</width>
-      <color>ffffff00</color>
-   </LineStyle>
-   <PolyStyle>
-      <color>2fffff00</color>
-   </PolyStyle>
-</Style>
 EOF
+cat "$(dirname "$0")/kml_styles.inc"
 
-if [ "$DIMENSION" = "Vertical" ] 
+if [ "$DIMENSION" = "Vertical" ]
 then
-   if [ "$TYPE" = "IBS" ] 
+   if [ "$TYPE" = "IBS" ]
        then
-       source ./do_kml_Vertical_circle
+       source "$(dirname "$0")/do_kml_Vertical_circle"
        else
-       source ./do_kml_VRS_Vertical_circle
+       source "$(dirname "$0")/do_kml_VRS_Vertical_circle"
        fi
 else
-   if [ "$TYPE" = "IBS" ] 
+   if [ "$TYPE" = "IBS" ]
        then
-       source ./do_kml_Horizontal_circle
+       source "$(dirname "$0")/do_kml_Horizontal_circle"
        else
-       source ./do_kml_VRS_Horizontal_circle
+       source "$(dirname "$0")/do_kml_VRS_Horizontal_circle"
        fi
 fi
 
 cat <<EOF
 </Folder></Document></kml>
 EOF
-

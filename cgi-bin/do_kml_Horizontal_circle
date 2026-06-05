@@ -1,88 +1,75 @@
 cat <<EOF
 <Placemark>
-  <name>8-13mm</name>
+  <name>8-15mm</name>
   <styleUrl>#sn_grn-pushpin</styleUrl>
 EOF
 
-./kmlcircle.py -v $LAT -h $LONG -r 5000 -s 50
+./kmlcircle.py -v "$LAT" -h "$LONG" -r 7000 -s 50
 cat <<EOF
   </Placemark>
 EOF
 
-if [[ "$DIST" -ge "10" ]]
+if [[ "$DIST" -ge 10 ]]
 then
    cat <<EOF
    <Placemark>
-   <name>13-18mm</name>
+   <name>15-20mm</name>
    <styleUrl>#sn_ylw-pushpin</styleUrl>
 EOF
 
-   ./kmlcircle.py -v $LAT -h $LONG -r 10000 -i 5001 -s 50
+   ./kmlcircle.py -v "$LAT" -h "$LONG" -r 12000 -i 7001 -s 50
    cat <<EOF
    </Placemark>
 EOF
 fi
 
-if [ "$DIST" -ge "15" ] ; then
+if [ "$DIST" -ge 15 ] ; then
     cat <<EOF
     <Placemark>
-    <name>18-23mm</name>
+    <name>20-30mm</name>
     <styleUrl>#sn_blue-pushpin</styleUrl>
 EOF
 
-    ./kmlcircle.py -v $LAT -h $LONG -r 15000 -i 10001 -s 50
+    ./kmlcircle.py -v "$LAT" -h "$LONG" -r 22000 -i 12001 -s 50
     cat <<EOF
     </Placemark>
 EOF
 fi
 
-if [ "$DIST" -ge "20" ] ; then
+if [ "$DIST" -ge 30 ] ; then
     cat <<EOF
     <Placemark>
-    <name>23-28mm</name>
-    <styleUrl>#sn_lblue-pushpin</styleUrl>
-EOF
-
-    ./kmlcircle.py -v $LAT -h $LONG -r 20000 -i 15001 -s 50
-    cat <<EOF
-    </Placemark>
-EOF
-fi
-
-if [ "$DIST" -ge "30" ] ; then
-    cat <<EOF
-    <Placemark>
-    <name>28-38mm</name>
+    <name>30-38mm</name>
     <styleUrl>#sn_purp-pushpin</styleUrl>
 EOF
 
-    ./kmlcircle.py -v $LAT -h $LONG -r 30000 -i 20001 -s 50
+    ./kmlcircle.py -v "$LAT" -h "$LONG" -r 30000 -i 22001 -s 50
     cat <<EOF
     </Placemark>
 EOF
 fi
 
-if [ "$DIST" -ge "50" ] ; then
+if [ "$DIST" -ge 50 ] ; then
     cat <<EOF
     <Placemark>
     <name>30-50Km</name>
     <styleUrl>#sn_red-pushpin</styleUrl>
 EOF
 
-    ./kmlcircle.py -v $LAT -h $LONG -r 50000 -i 30001 -s 50
+    ./kmlcircle.py -v "$LAT" -h "$LONG" -r 50000 -i 30001 -s 50
     cat <<EOF
     </Placemark>
 EOF
 fi
 
-if [ "$DIST" -ge "100" ] ; then
+if [ "$DIST" -ge 100 ] ; then
     cat <<EOF
     <Placemark>
     <name>50-100Km</name>
     <styleUrl>#sn_lred-pushpin</styleUrl>
 EOF
 
-    ./kmlcircle.py -v $LAT -h $LONG -r 100000 -i 50001 -s 50
+    ./kmlcircle.py -v "$LAT" -h "$LONG" -r 100000 -i 50001 -s 50
     cat <<EOF
     </Placemark>
 EOF
