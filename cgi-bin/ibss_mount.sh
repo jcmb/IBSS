@@ -18,7 +18,7 @@ RAW=`echo "$QUERY_STRING" | sed -n 's/^.*RAW=\([^&]*\).*$/\1/p' | sed "s/%20/ /g
 
 echo -e "<h1>IBSS base station $BASE information for $USER of $USER_ORG</h1>\n"
 echo -e "<br>This test takes 15 seconds"
-# echo curl -f  --connect-timeout 10 -m 10  -H "Ntrip-Version: Ntrip/2.0" -H "User-Agent: NTRIP CURL_NTRIP_TEST/0.1" -u $USER:$PASS  http://$USER_ORG.ibss.trimbleos.com:2101/$BASE
+#echo curl -f  --connect-timeout 10 -m 10  -H "Ntrip-Version: Ntrip/2.0" -H "User-Agent: NTRIP CURL_NTRIP_TEST/0.1" -u $USER:$PASS  http://$USER_ORG.ibss.trimbleos.com:2101/$BASE
 ./NtripClient.py --V2 --HeaderFile /tmp/headers_$$  -f /tmp/st_$$   -m 10  -u $USER -p $PASS -b $BASE_ORG -o $USER_ORG $BASE
 #echo "Result: $?"
 echo "<br><H2>Status:</h2><br>"
@@ -33,7 +33,7 @@ then
    then
       Size=`stat -c %s /tmp/st_$$`
       echo "Base is sending data ($Size bytes)"
-      rm /tmp/st_$$
+#      rm /tmp/st_$$
    else
       echo "Base is not sending data"
    fi
@@ -54,6 +54,9 @@ then
    cat /tmp/st_$$
    echo "</pre>"
 fi
+
+#echo /tmp/st_$$
+#/usr/lib/cgi-bin/RTCM3/RTCM3.py < /tmp/st_$$
 
 echo "</body></html>"
 #echo "<pre>";

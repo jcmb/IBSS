@@ -16,17 +16,37 @@ cat  <<EOF
       </div>
   <!-- end #logo-area -->
 </div>
+<div id="top-header-trim"></div>
 <div id="content-area">
 <div id="content">
 <div id="main-content" class="clearfix">
 
 EOF
 
+
+#exec 2>&1
+#set -x
+
+
+urldecode() {
+    local encoded_string="$1"
+    # Replace '+' with space first
+    local decoded_string="${encoded_string//+/ }"
+    # Use printf to convert %xx hex codes to characters
+    # This sed command finds %xx and replaces it with a printf command, then eval executes it.
+    printf '%b' "$(echo "$decoded_string" | sed 's/%\([0-9a-fA-F][0-9a-fA-F]\)/\\x\1/g')"
+}
 USER=`echo "$QUERY_STRING" | sed -n 's/^.*USER=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
 USER_ORG=`echo "$QUERY_STRING" | sed -n 's/^.*USER_ORG=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
 PASS=`echo "$QUERY_STRING" | sed -n 's/^.*PASS=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
 HEADERS=`echo "$QUERY_STRING" | sed -n 's/^.*HEADERS=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
 RAW=`echo "$QUERY_STRING" | sed -n 's/^.*RAW=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
+RTCM3=1
+
+USER=$(urldecode "$USER")
+USER_ORG=$(urldecode "$USER_ORG")
+PASS=$(urldecode "$PASS")
+
 
 #USER=status
 #USER_ORG=ntrip3
@@ -34,7 +54,7 @@ RAW=`echo "$QUERY_STRING" | sed -n 's/^.*RAW=\([^&]*\).*$/\1/p' | sed "s/%20/ /g
 #PASS=trimble
 
 echo -e "<h1>NTRIP Table information for $USER of $USER_ORG</h1>\n"
-curl -f --silent -D /tmp/headers_$$ -o /tmp/st_$$ --connect-timeout 10 -m 300  -H "Ntrip-Version: Ntrip/2.0" -H "User-Agent: NTRIP CURL_NTRIP_TEST/0.1" -u $USER:$PASS  https://$USER_ORG.ibss.trimbleos.com:52101/
+/usr/bin/time -o /dev/stdout -f "Elapsed time: %E" curl -f --silent -D /tmp/headers_$$ -o /tmp/st_$$ --connect-timeout 10 -m 300  -H "Ntrip-Version: Ntrip/2.0" -H "User-Agent: NTRIP CURL_NTRIP_TEST/0.1" -u $USER:$PASS  https://$USER_ORG.ibss.trimbleos.com:52101/
 RES=$?
 #echo "Result: $?"
 #stat /tmp/st_$$
@@ -68,6 +88,9 @@ then
 fi
 
 rm /tmp/headers_$$
+#echo /tmp/st_$$
+#/usr/lib/cgi-bin/RTCM3/RTCM3.py < /tmp/st_$$
+
 echo "</div></div></div></body></html>"
 #echo "<pre>";
 rm /tmp/st_$$

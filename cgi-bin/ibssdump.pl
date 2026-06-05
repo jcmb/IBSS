@@ -87,7 +87,7 @@ while (<>) {
           $base=$mount;
         }
 
-           print ("<a href=\"/cgi-bin/IBSS/ibss_mount.sh?USER=". $user. "&USER_ORG=".$user_org. "&PASS=".$pass."&BASE_ORG=".$base_org."&BASE=".$base."&HEADERS=\">".$mount);
+           print ("<a href=\"/cgi-bin/IBSS/ibss_mount.sh?USER=". $user. "&USER_ORG=".$user_org. "&PASS=".$pass."&BASE_ORG=".$base_org."&BASE=".$base."&FORMAT=".$format."&HEADERS=\">".$mount);
            #status&USER_ORG=ntrip2&PASS=trimble&BASE=BERTHOUD&BASE_ORG=ntrip2&HEADERS=">$mount
            printf("</TD>\n");
            printf("   <TD> $id</TD>\n");
@@ -116,8 +116,13 @@ while (<>) {
            printf("   <TD> $nav</TD>\n");
            printf("   <TD> $network</TD>\n");
            printf("   <TD> $country</TD>\n");
-           printf("   <TD> $lat</TD>\n");
-           printf("   <TD> $long</TD>\n");
+           printf("   <TD> " );
+           printf("    <a target=\"_blank\" href=\"https://gpsjam.org/?lat=" .$lat. "&lon=" .$long."&z=10\">");
+           printf(" $lat</TD>\n");
+           printf("   <TD> " );
+           printf("    <a target=\"_blank\" href=\"https://gpsjam.org/?lat=" .$lat. "&lon=" .$long."&z=10\">");
+           printf(" $long</TD>\n");
+           printf("    </a>");
            printf("   <TD> ");
 
            if ($nmea eq "0") { print "Must Not Send NMEA"}
@@ -143,8 +148,8 @@ while (<>) {
 
            printf("</TD>\n");
            printf("   <TD> ");
-           if ($fee eq "N") {print "No"}
-           elsif ($fee eq "Y") {print "Yes"}
+           if ($fee == "N") {print "No"}
+           elsif ($fee == "Y") {print "Yes"}
            else {print "Unknown $fee"}
 
            printf("</TD>\n");

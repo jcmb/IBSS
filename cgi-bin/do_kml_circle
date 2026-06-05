@@ -1,0 +1,137 @@
+#!/bin/bash
+LAT=`echo "$QUERY_STRING" | sed -n 's/^.*LAT=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
+LONG=`echo "$QUERY_STRING" | sed -n 's/^.*LONG=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
+DIMENSION=`echo "$QUERY_STRING" | sed -n 's/^.*DIMENSION=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
+DIST=`echo "$QUERY_STRING" | sed -n 's/^.*DIST=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
+TYPE=`echo "$QUERY_STRING" | sed -n 's/^.*TYPE=\([^&]*\).*$/\1/p' | sed "s/%20/ /g"`
+
+#LAT=39.0
+#LONG=110
+#DIMENSION=30
+#DIST=30
+
+#echo -e "Content-type: text/plain\r\n\r\n"
+#set
+#exit
+echo -e "Content-Disposition: attachment; filename=\"kml_circle.kml\""
+echo -e "Content-type: application/vnd.google-earth.kml+xml\r\n\r\n"
+cat <<EOF
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document><name>RTK $DIMENSION $TYPE Accuracy Rings to ${DIST}km</name>
+<Folder>
+<name>Rings</name>
+<open>1</open>
+<Style id="sn_ylw-pushpin">
+   <IconStyle>
+      <color>ff00ffff</color>
+   </IconStyle>
+   <LineStyle>
+      <width>2</width>
+      <color>ff00ffff</color>
+   </LineStyle>
+   <PolyStyle>
+      <color>2f00ffff</color>
+   </PolyStyle>
+</Style>
+
+<Style id="sn_red-pushpin">
+   <IconStyle>
+      <color>ff0000ff</color>
+   </IconStyle>
+   <LineStyle>
+      <width>2</width>
+      <color>ff0000ff</color>
+   </LineStyle>
+   <PolyStyle>
+      <color>2f0000ff</color>
+   </PolyStyle>
+</Style>
+
+<Style id="sn_lred-pushpin">
+   <IconStyle>
+      <color>aa0000aa</color>
+   </IconStyle>
+   <LineStyle>
+      <width>2</width>
+      <color>aa0000aa</color>
+   </LineStyle>
+   <PolyStyle>
+      <color>2a0000aa</color>
+   </PolyStyle>
+</Style>
+
+<Style id="sn_grn-pushpin">
+   <IconStyle>
+      <color>ff00ff00</color>
+   </IconStyle>
+   <LineStyle>
+      <width>2</width>
+      <color>ff00ff00</color>
+   </LineStyle>
+   <PolyStyle>
+      <color>2f00ff00</color>
+   </PolyStyle>
+</Style>
+
+<Style id="sn_blue-pushpin">
+   <IconStyle>
+      <color>ffff0000</color>
+   </IconStyle>
+   <LineStyle>
+      <width>2</width>
+      <color>ffff0000</color>
+   </LineStyle>
+   <PolyStyle>
+      <color>2fff0000</color>
+   </PolyStyle>
+</Style>
+
+<Style id="sn_lblue-pushpin">
+   <IconStyle>
+      <color>aaaa0000</color>
+   </IconStyle>
+   <LineStyle>
+      <width>2</width>
+      <color>aaaa0000</color>
+   </LineStyle>
+   <PolyStyle>
+      <color>2aaa0000</color>
+   </PolyStyle>
+</Style>
+
+
+<Style id="sn_purp-pushpin">
+   <IconStyle>
+      <color>ffffff00</color>
+   </IconStyle>
+   <LineStyle>
+      <width>2</width>
+      <color>ffffff00</color>
+   </LineStyle>
+   <PolyStyle>
+      <color>2fffff00</color>
+   </PolyStyle>
+</Style>
+EOF
+
+if [ "$DIMENSION" = "Vertical" ] 
+then
+   if [ "$TYPE" = "IBS" ] 
+       then
+       source ./do_kml_Vertical_circle
+       else
+       source ./do_kml_VRS_Vertical_circle
+       fi
+else
+   if [ "$TYPE" = "IBS" ] 
+       then
+       source ./do_kml_Horizontal_circle
+       else
+       source ./do_kml_VRS_Horizontal_circle
+       fi
+fi
+
+cat <<EOF
+</Folder></Document></kml>
+EOF
+

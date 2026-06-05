@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 #The MIT License
 #
@@ -74,7 +74,7 @@ def toCart(longitude, latitude):
 #
 # Returns a list of points comprising the object
 #
-def spoints(long, lat, meters, n, offset=0):
+def spoints(longitude, lat, meters, n, offset=0):
     # constant to convert to radians
     RAD = pi / 180.0;
     # Mean Radius of Earth, meters
@@ -83,8 +83,8 @@ def spoints(long, lat, meters, n, offset=0):
     # compute longitude degrees (in radians) at given latitude
     r = (meters / (MR * cos(lat * RAD)))
 
-    vec = toCart(long * RAD, lat * RAD)
-    pt = toCart(long * RAD + r, lat * RAD)
+    vec = toCart(longitude * RAD, lat * RAD)
+    pt = toCart(longitude * RAD + r, lat * RAD)
     pts = [ ]
 
     for i in range(0,n):
@@ -124,18 +124,18 @@ def rotPoint(vec, pt,  phi):
 # You may want to
 #  edit this function to change "extrude" and other XML nodes.
 #
-def kml_regular_polygon(long, lat, meters, segments=30, offset=0):
+def kml_regular_polygon(longitude, lat, meters, segments=30, offset=0):
     s = ""
     s += "  <outerBoundaryIs><LinearRing><coordinates>\n"
-    for p in spoints(long, lat, meters, segments, offset):
+    for p in spoints(longitude, lat, meters, segments, offset):
         s += "    " + str(p[0]) + "," + str(p[1]) + "\n"
     s += "  </coordinates></LinearRing></outerBoundaryIs>\n"
     return s
 
-def kml_inner_polygon(long, lat, meters, segments=30, offset=0):
+def kml_inner_polygon(longitude, lat, meters, segments=30, offset=0):
     s = ""
     s += "  <innerBoundaryIs><LinearRing><coordinates>\n"
-    for p in spoints(long, lat, meters, segments, offset):
+    for p in spoints(longitude, lat, meters, segments, offset):
         s += "    " + str(p[0]) + "," + str(p[1]) + "\n"
     s += "  </coordinates></LinearRing></innerBoundaryIs>\n"
     return s
@@ -152,8 +152,8 @@ def kml_inner_polygon(long, lat, meters, segments=30, offset=0):
 # Returns a XML snippet suitable for adding into a KML file
 #
 def kml_star(long, lat, outer, inner, segments=10, offset=0):
-    opts = spoints(long, lat, outer, segments, offset)
-    ipts = spoints(long, lat, inner, segments, offset + 180.0 / segments)
+    opts = spoints(int, lat, outer, segments, offset)
+    ipts = spoints(int, lat, inner, segments, offset + 180.0 / segments)
 
     # interweave the outer and inner points
     # I'm sure there is a better way
@@ -260,7 +260,7 @@ def main(argv):
         s += kml_regular_polygon(longitude, latitude, radius, sides, offset)
         s += "</Polygon>\n"
 
-    print s
+    print(s)
 
 if __name__ == "__main__":
     main(sys.argv[1:])
