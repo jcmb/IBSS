@@ -33,7 +33,6 @@ then
    then
       Size=`stat -c %s /tmp/st_$$`
       echo "Base is sending data ($Size bytes)"
-#      rm /tmp/st_$$
    else
       echo "Base is not sending data"
    fi
@@ -55,10 +54,5 @@ then
    echo "</pre>"
 fi
 
-#echo /tmp/st_$$
-#/usr/lib/cgi-bin/RTCM3/RTCM3.py < /tmp/st_$$
-
 echo "</body></html>"
-#echo "<pre>";
-#cat ~/tmp/st_$$
-rm  /tmp/st_$$
+rm -f /tmp/st_$$
