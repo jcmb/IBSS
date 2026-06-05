@@ -116,13 +116,8 @@ while (<>) {
            printf("   <TD> $nav</TD>\n");
            printf("   <TD> $network</TD>\n");
            printf("   <TD> $country</TD>\n");
-           printf("   <TD> " );
-           printf("    <a target=\"_blank\" href=\"https://gpsjam.org/?lat=" .$lat. "&lon=" .$long."&z=10\">");
-           printf(" $lat</TD>\n");
-           printf("   <TD> " );
-           printf("    <a target=\"_blank\" href=\"https://gpsjam.org/?lat=" .$lat. "&lon=" .$long."&z=10\">");
-           printf(" $long</TD>\n");
-           printf("    </a>");
+           printf("   <TD><a target=\"_blank\" href=\"https://gpsjam.org/?lat=" .$lat. "&lon=" .$long."&z=10\">$lat</a></TD>\n");
+           printf("   <TD><a target=\"_blank\" href=\"https://gpsjam.org/?lat=" .$lat. "&lon=" .$long."&z=10\">$long</a></TD>\n");
            printf("   <TD> ");
 
            if ($nmea eq "0") { print "Must Not Send NMEA"}
@@ -148,8 +143,8 @@ while (<>) {
 
            printf("</TD>\n");
            printf("   <TD> ");
-           if ($fee == "N") {print "No"}
-           elsif ($fee == "Y") {print "Yes"}
+           if ($fee eq "N") {print "No"}
+           elsif ($fee eq "Y") {print "Yes"}
            else {print "Unknown $fee"}
 
            printf("</TD>\n");
