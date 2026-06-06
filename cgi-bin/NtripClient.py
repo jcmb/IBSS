@@ -9,7 +9,7 @@ import sys
 import datetime
 import base64
 import time
-#import ssl
+import ssl
 from optparse import OptionParser
 
 
@@ -105,7 +105,7 @@ class NtripClient(object):
         return mountPointString
 
     def getGGAString(self):
-        now = datetime.datetime.utcnow()
+        now = datetime.datetime.now(datetime.timezone.utc)
         ggaString= "GPGGA,%02d%02d%04.2f,%02d%011.8f,%1s,%03d%011.8f,%1s,1,05,0.19,+00400,M,%5.3f,M,," % \
             (now.hour,now.minute,now.second,self.latDeg,self.latMin,self.flagN,self.lonDeg,self.lonMin,self.flagE,self.height)
         checksum = self.calcultateCheckSum(ggaString)
@@ -133,7 +133,8 @@ class NtripClient(object):
 
                 self.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
                 if self.ssl:
-                    self.socket=ssl.wrap_socket(self.socket)
+                    context = ssl.create_default_context()
+                    self.socket = context.wrap_socket(self.socket, server_hostname=self.caster)
 
                 error_indicator = self.socket.connect_ex((self.caster, self.port))
                 if error_indicator==0:
@@ -268,7 +269,6 @@ if __name__ == '__main__':
     ntripArgs['host']=options.host
 
     if options.ssl:
-        import ssl
         ntripArgs['ssl']=True
     else:
         ntripArgs['ssl']=False
